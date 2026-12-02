@@ -1,0 +1,108 @@
+@use '@carbon/react';
+
+:root {
+  scrollbar-gutter: stable;
+}
+
+.app-main-content {
+  min-block-size: calc(100dvh - 3rem);
+  background-color: var(--cds-background);
+  padding-block: 2rem;
+  padding-inline: clamp(1rem, 3vw, 2.5rem);
+}
+
+/* Compensa el SideNav fijo de Carbon en pantallas de escritorio (>= 1056px) */
+@media (min-width: 66rem) {
+  .app-main-content {
+    margin-inline-start: 16rem;
+  }
+}
+
+.page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-inline-size: 90rem;
+}
+
+.page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.page-header__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: safe center;
+  gap: 0.75rem;
+}
+
+.page-header__title {
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.page-header__title:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 4px;
+}
+
+.page-header__subtitle {
+  color: var(--cds-text-secondary);
+  max-inline-size: 72ch;
+  line-height: 1.5;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  inline-size: 100%;
+}
+
+.kpi-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.kpi-tile__label {
+  font-size: 0.875rem;
+  color: var(--cds-text-secondary);
+}
+
+.kpi-tile__value {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.kpi-tile__helper {
+  font-size: 0.75rem;
+  color: var(--cds-text-helper);
+}
+
+.panel-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.panel-section__title {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.responsive-table-region {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+  overscroll-behavior-x: contain;
+}
+
+.responsive-table-region:focus-visible {
+  outline: 2px solid var(--cds-focus);
+  outline-offset: 2px;
+}
